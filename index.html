@@ -57,6 +57,7 @@
         <button id="walkBtn">Walk</button>
         <button id="sitBtn">Sit</button>
         <button id="lieDownBtn">Lie Down</button>
+        <button id="angryBtn">Angry</button>
     </div>
 
     <script>
@@ -73,7 +74,7 @@
             y: canvas.height / 2,
             size: 80, // Increased size for the image
             speed: 1.5,
-            state: 'walking', // 'walking', 'sitting', 'lying'
+            state: 'walking', // 'walking', 'sitting', 'lying', 'angry'
             // For random walking
             velocityX: 1,
             velocityY: 0,
@@ -90,6 +91,8 @@
         document.getElementById('walkBtn').addEventListener('click', () => puppy.state = 'walking');
         document.getElementById('sitBtn').addEventListener('click', () => puppy.state = 'sitting');
         document.getElementById('lieDownBtn').addEventListener('click', () => puppy.state = 'lying');
+        document.getElementById('angryBtn').addEventListener('click', () => puppy.state = 'angry');
+
 
         // --- Game Logic ---
         
@@ -154,6 +157,15 @@
                         ctx.textAlign = 'center';
                         ctx.fillText('Lying down...', 0, puppy.size / 2 + 10);
                         break;
+                    case 'angry':
+                        ctx.drawImage(puppy.image, -puppy.size / 2, -puppy.size / 2, puppy.size, puppy.size);
+                        ctx.font = '16px sans-serif';
+                        ctx.fillStyle = '#333';
+                        ctx.textAlign = 'center';
+                        ctx.fillText('Sitting...', 0, puppy.size / 2 + 10);
+                        ctx.hue-rotate(90deg);
+                        ctx.drop-shadow(16px 16px 20px red) invert(15%);
+                        break;
                 }
             } else {
                 // --- Fallback to Emoji ---
@@ -178,6 +190,12 @@
                         ctx.font = '16px sans-serif';
                         ctx.fillStyle = '#333';
                         ctx.fillText('Lying down...', 0, puppy.size / 2 + 10);
+                        break;
+                    case 'angry':
+                        ctx.fillText('😴', 0, 0);
+                        ctx.font = '16px sans-serif';
+                        ctx.fillStyle = '#333';
+                        ctx.fillText('Angry!', 0, puppy.size / 2 + 10);
                         break;
                 }
             }
